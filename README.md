@@ -5,7 +5,7 @@
 **"제미나이로 ~해줘" 한마디로 Gemini에게 일을 맡기는 Claude Code 스킬**<br>
 답 · 파일 만들기 · 파일 고치기
 
-[![버전 0.1.4](https://img.shields.io/badge/version-0.1.4-blue)](CHANGELOG.md)
+[![버전 0.1.5](https://img.shields.io/badge/version-0.1.5-blue)](CHANGELOG.md)
 [![라이선스 MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Claude Code 스킬](https://img.shields.io/badge/Claude_Code-skill-d97757)](https://code.claude.com)
 [![Antigravity CLI 1.5.30](https://img.shields.io/badge/agy-1.5.30_tested-4285f4)](#요구-사항)

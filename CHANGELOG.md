@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.1.5 (2026-12-14)
+
+- `SKILL.md` 헤더에 `license`, `compatibility`, `metadata`(버전·작성자·갱신일)와 저작권 주석을 추가했다.
+- 릴리즈 절차에 `metadata.version`·`metadata.updated` 갱신을 넣었다.
+- 스킬의 동작과 `description`은 바뀌지 않았다.
+
+### 확인한 것
+
+- skill-creator의 `quick_validate.py` 통과, YAML 헤더 파싱 성공.
+
+### 확인하지 못한 것
+
+- 헤더 변경 뒤 Claude Code가 스킬을 그대로 인식하고 자동으로 반응하는지
+- 이전 버전의 "확인하지 못한 것" 항목은 그대로
+
 ## v0.1.4 (2026-12-14)
 
 - `SECURITY.md`와 `CONTRIBUTING.md`를 추가하고 README에 연결했다.

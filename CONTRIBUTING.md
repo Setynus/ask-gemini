@@ -18,7 +18,8 @@ Windows의 Claude Code와 Antigravity CLI(`agy`), Gemini 구독 계정이 필요
 
 ## 릴리즈
 
-1. `CHANGELOG.md`에 새 버전을 적고 `README.md`의 버전 배지를 올립니다.
+1. `CHANGELOG.md`에 새 버전을 적고, `README.md`의 버전 배지와 `SKILL.md`의 `metadata.version`·`metadata.updated`를
+   올립니다.
 2. `main`에 합친 뒤 주석 태그(`git tag -a vX.Y.Z`)를 만들어 푸시합니다.
 3. 설치용 ZIP을 만듭니다: `git archive --prefix=ask-gemini/ -o ask-gemini-vX.Y.Z.zip vX.Y.Z`
 4. GitHub 릴리즈를 만들어 ZIP을 첨부하고, 본문은 `CHANGELOG.md`의 해당 절을 그대로 씁니다.

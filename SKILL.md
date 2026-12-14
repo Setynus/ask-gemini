@@ -1,7 +1,19 @@
 ---
 name: ask-gemini
 description: Use when the user asks to have Gemini do something - "제미나이를 사용하여/제미나이로/제미나이한테 ~해줘", "ask Gemini to ...", "/ask-gemini". Any kind of task. Not for writing Gemini API code, Gemini exchange prices, or Gemini Notebook (NotebookLM).
+license: MIT
+compatibility: Windows의 Claude Code(CLI·데스크탑 앱 Code 탭) 전용. Antigravity CLI(agy, 1.5.30에서 검증)와 Gemini 구독 계정이 필요하다.
+metadata:
+  version: "0.1.5"
+  author: Setynus
+  updated: "2026-12-14"
 ---
+
+<!--
+  Copyright (c) 2026 Setynus
+  License: MIT (LICENSE 파일 참조)
+  버전 이력: CHANGELOG.md 참조
+-->
 
 # ask-gemini
 
