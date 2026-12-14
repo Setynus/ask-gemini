@@ -18,7 +18,10 @@ New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\ask-gemini" -
 ```
 제미나이로 이 폴더의 meeting.mp3를 요약해줘
 /ask-gemini 이 설계안의 약점을 지적해줘
+제미나이 하이드로젠 xhigh로 이 코드를 검토해줘
 ```
+
+모델(네온·카본·하이드로젠)과 에포트(low·medium·high·xhigh)를 말로 고를 수 있다. 말하지 않으면 `gemini-4-neon-medium`. 모델마다 가능한 에포트는 `agy models`에서 확인한다.
 
 ## 주의
 

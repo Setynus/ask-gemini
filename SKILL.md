@@ -28,7 +28,11 @@ Test-Path $agy
 - 설치·로그인을 마쳤다는 말만 믿지 말고 점검을 다시 통과해야 한다. 설치·로그인 직후에만 짧은 시험 호출을 한 번 한다.
 - **Gemini 사용량이 0%**: 초기화 시각을 알리고 멈춘다.
 
-**모델**: `--model`을 항상 지정한다. `agy models`에는 Claude 모델도 있어서, 지정하지 않으면 Gemini가 아닌 모델이 답할 수 있다. `gemini-<숫자>-...` 형식만 쓴다. 사용자가 고른 것이 없으면 `gemini-4-neon-medium`, 목록에 없으면 목록의 다른 `gemini-<숫자>-...`를 쓴다.
+**모델과 에포트**: `--model`을 항상 지정한다. `agy models`에는 Claude 모델도 있어서, 지정하지 않으면 Gemini가 아닌 모델이 답할 수 있다. `gemini-<숫자>-<이름>-<에포트>` 형식만 쓴다. 에포트는 ID 끝의 접미사로 고르며 `--effort`는 쓰지 않는다.
+
+- **사용자가 고른 경우**: `agy models` 목록에서 맞는 ID를 찾는다. 네온=`neon`, 카본=`carbon`, 하이드로젠=`hydrogen`, 낮게=`low`, 중간=`medium`, 높게=`high`, 아주 높게=`xhigh`. 모델만 말하면 `medium`, 에포트만 말하면 `neon`.
+- 고른 조합이 목록에 없으면 **다른 것으로 바꾸지 말고** 가능한 조합을 보여 주고 멈춘다.
+- **고르지 않은 경우**: `gemini-4-neon-medium`. 목록에 없으면 목록의 다른 `gemini-<숫자>-...`를 쓴다.
 
 ## 2. 호출
 
@@ -48,17 +52,18 @@ $p = @'
 <요청>
 '@
 if ($PSVersionTable.PSVersion -lt [version]'7.3') { $p = $p -replace '"', '\"' }   # 구버전은 큰따옴표가 사라진다
-& $agy -p $p --model <gemini 모델> --output-format json
+& $agy -p $p --model <gemini 모델> --output-format json --print-timeout 9m
 "exit=$LASTEXITCODE"
 Get-ChildItem -Recurse -File | Where-Object { $_.LastWriteTime -ge $start -and $_.FullName -notmatch '\\(\.git|node_modules)\\' } | Select-Object -ExpandProperty FullName
 ```
 
-- 끝까지 기다린다. 오래 걸릴 작업(긴 영상·음성, 큰 폴더)은 백그라운드로 실행한다.
+- **도구의 `timeout`을 `600000`으로 지정한다.** 지정하지 않으면 2분에 끊겨 답을 잃는다.
+- 9분을 넘길 수 있는 작업(긴 영상·음성, 큰 폴더)은 `run_in_background`로 실행하고 `--print-timeout 60m`으로 바꾼다.
 - `--dangerously-skip-permissions`는 쓰지 않는다.
 
 ## 3. 결과 판정
 
-- 종료 코드가 0이 아니거나 `status`가 `SUCCESS`가 아니면: **`error` 내용과 원인을 알리고 멈춘다.** Claude가 대신 답하거나 만들지 않는다. 다음 호출 전에 1단계를 다시 한다.
+- 종료 코드가 0이 아니거나 `status`가 `SUCCESS`가 아니면: **`error` 내용과 원인을 알리고 멈춘다.** Claude가 대신 답하거나 만들지 않는다. 실패해도 일부 파일이 바뀌었을 수 있으니 바뀐 파일 목록과 백업 위치는 알린다. 다음 호출 전에 1단계를 다시 한다.
 - `denied_actions`가 있거나 `response`가 요청을 끝내지 못한 모양이면: 결과가 불완전하다고 알리고 거부된 작업을 보여 준다. 권한을 넓혀 다시 실행하지 않는다.
 
 ## 4. 전달
