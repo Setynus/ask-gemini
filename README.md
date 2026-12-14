@@ -5,7 +5,8 @@
 **"제미나이로 ~해줘" 한마디로 Gemini에게 일을 맡기는 Claude Code 스킬**<br>
 답 · 파일 만들기 · 파일 고치기
 
-[![버전 0.1.2](https://img.shields.io/badge/version-0.1.2-blue)](CHANGELOG.md)
+[![버전 0.1.3](https://img.shields.io/badge/version-0.1.3-blue)](CHANGELOG.md)
+[![라이선스 MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Claude Code 스킬](https://img.shields.io/badge/Claude_Code-skill-d97757)](https://code.claude.com)
 [![Antigravity CLI 1.5.30](https://img.shields.io/badge/agy-1.5.30_tested-4285f4)](#요구-사항)
 [![Windows 전용](https://img.shields.io/badge/platform-Windows_only-lightgrey)](#요구-사항)
@@ -37,6 +38,7 @@
 9. [업데이트와 제거](#업데이트와-제거)
 10. [한계](#한계)
 11. [개발자 안내](#개발자-안내)
+12. [버전과 라이선스](#버전과-라이선스)
 
 ## 이 스킬로 할 수 있는 일
 
@@ -75,8 +77,6 @@ Git Bash:
 ```bash
 git clone https://github.com/Setynus/ask-gemini.git ~/.claude/skills/ask-gemini
 ```
-
-저장소가 비공개인 동안에는 접근 권한이 있어야 clone하거나 내려받을 수 있습니다.
 
 ### 방법 2. 릴리즈 ZIP
 
@@ -172,7 +172,8 @@ Claude Code를 열고 `/ask-gemini`를 입력했을 때 스킬이 보이면 됩�
 ask-gemini/
 ├── SKILL.md       # Claude용 지시: 언제 쓰는지 + 실행 절차
 ├── README.md      # 이 문서 (사람용)
-└── CHANGELOG.md   # 변경 이력과 검증 범위
+├── CHANGELOG.md   # 변경 이력과 검증 범위
+└── LICENSE        # MIT
 ```
 
 개발 중에는 설치 위치에 clone하는 대신 개발 폴더를 가리키는 junction을 만들면 수정이 바로 반영됩니다.
@@ -188,3 +189,9 @@ junction을 제거할 때는 `cmd /c rmdir`을 쓰세요. `Remove-Item -Recurse`
 ```powershell
 git archive --prefix=ask-gemini/ -o ask-gemini-vX.Y.Z.zip vX.Y.Z
 ```
+
+## 버전과 라이선스
+
+- 현재 버전과 이력: [`CHANGELOG.md`](CHANGELOG.md)
+- 라이선스: [MIT](LICENSE) © 2026 Setynus
+- 개인이 만든 스킬이며 Google·Anthropic의 공식 도구가 아닙니다. Gemini, Claude 등의 이름은 각 회사의 상표입니다.
