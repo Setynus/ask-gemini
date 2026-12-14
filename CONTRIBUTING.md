@@ -10,8 +10,10 @@ Windows의 Claude Code와 Antigravity CLI(`agy`), Gemini 구독 계정이 필요
 
 ## 작업 방식
 
-- 자동 테스트는 없습니다. 직접 실행해 확인하고, `CHANGELOG.md`에 `agy` 버전과 함께 **확인한 것**과
-  **확인하지 못한 것**을 나눠 적습니다.
+- 실행 코드는 `scripts/`에, 판단이 필요한 절차는 `SKILL.md`에 둡니다. `.ps1`은 **UTF-8 BOM**으로 저장합니다(BOM이
+  없으면 Windows PowerShell 5.1에서 한글이 깨집니다).
+- `scripts/`를 고치면 `tests/scripts-check.ps1`을 PowerShell 7과 5.1에서 실행합니다. `agy` 호출은 이 점검에 없으므로
+  직접 실행해 확인하고, `CHANGELOG.md`에 `agy` 버전과 함께 **확인한 것**과 **확인하지 못한 것**을 나눠 적습니다.
 - 시험 호출은 **빈 임시 폴더에서** 합니다. `agy`는 묻지 않고 현재 폴더에 파일을 씁니다.
 - 시험에 쓴 대화만 ID를 지정해 지웁니다: `agy conversations clean <id>`
 - `SKILL.md`의 `name`은 폴더 이름과 같은 `ask-gemini`여야 합니다.
