@@ -6,6 +6,16 @@
 - 릴리즈에 설치용 `ask-gemini-vX.Y.Z.zip`을 첨부한다.
 - `SKILL.md`의 동작은 바뀌지 않았다.
 
+### 확인한 것
+
+- README의 clone 명령(대상 폴더만 임시 폴더로 바꿈)으로 `ask-gemini\SKILL.md`가 생긴다.
+- `git archive --prefix=ask-gemini/`로 만든 ZIP을 풀면 `ask-gemini\SKILL.md`가 된다.
+
+### 확인하지 못한 것
+
+- clone·ZIP으로 설치한 스킬을 Claude Code가 인식하는지 (개발 PC는 같은 위치에 junction이 있어 시험 불가)
+- 다른 PC·계정, 프로젝트 단위 설치, Git Bash 명령, `/reload-skills`
+
 ## v0.1.1 (2026-12-14)
 
 - 수정: 호출이 도구 기본 시간제한 2분에 끊겨 답을 잃던 문제. 도구 `timeout` 600000과 `--print-timeout 9m`을 지정하고, 더 긴 작업은 백그라운드로 실행한다.
