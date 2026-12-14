@@ -5,7 +5,7 @@
 **"제미나이로 ~해줘" 한마디로 Gemini에게 일을 맡기는 Claude Code 스킬**<br>
 답 · 파일 만들기 · 파일 고치기
 
-[![버전 0.1.3](https://img.shields.io/badge/version-0.1.3-blue)](CHANGELOG.md)
+[![버전 0.1.4](https://img.shields.io/badge/version-0.1.4-blue)](CHANGELOG.md)
 [![라이선스 MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Claude Code 스킬](https://img.shields.io/badge/Claude_Code-skill-d97757)](https://code.claude.com)
 [![Antigravity CLI 1.5.30](https://img.shields.io/badge/agy-1.5.30_tested-4285f4)](#요구-사항)
@@ -137,6 +137,7 @@ Claude Code를 열고 `/ask-gemini`를 입력했을 때 스킬이 보이면 됩�
 - 요청과 Gemini가 읽은 파일 내용은 **Google로 전송**됩니다.
 - Gemini 구독 사용량이 소모됩니다.
 - 호출한 대화는 `agy` 기록에 남습니다 (`agy conversations list`).
+- 보안 문제 신고 방법은 [`SECURITY.md`](SECURITY.md)에 있습니다.
 
 ## 문제 해결
 
@@ -173,6 +174,8 @@ ask-gemini/
 ├── SKILL.md       # Claude용 지시: 언제 쓰는지 + 실행 절차
 ├── README.md      # 이 문서 (사람용)
 ├── CHANGELOG.md   # 변경 이력과 검증 범위
+├── CONTRIBUTING.md  # 기여 방법과 릴리즈 절차
+├── SECURITY.md    # 보안 정책
 └── LICENSE        # MIT
 ```
 
